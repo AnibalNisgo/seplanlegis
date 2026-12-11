@@ -1,0 +1,14 @@
+CREATE TABLE public.instruments (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), number text NOT NULL, year integer NOT NULL, title text NOT NULL, summary text NOT NULL, category text NOT NULL, sphere text NOT NULL DEFAULT 'Federal', instrument_type text NOT NULL DEFAULT 'Lei', status text NOT NULL DEFAULT 'A verificar', official_url text NOT NULL, verified_at date, modifiers text[] NOT NULL DEFAULT '{}', attachments jsonb NOT NULL DEFAULT '[]', excerpt text, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.instruments TO anon, authenticated;
+GRANT ALL ON public.instruments TO service_role;
+ALTER TABLE public.instruments ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public normative catalog" ON public.instruments FOR SELECT TO anon, authenticated USING (true);
+CREATE INDEX instruments_category_idx ON public.instruments(category);
+CREATE INDEX instruments_sphere_idx ON public.instruments(sphere);
+CREATE INDEX instruments_status_idx ON public.instruments(status);
+CREATE INDEX instruments_year_idx ON public.instruments(year);
+CREATE INDEX instruments_type_idx ON public.instruments(instrument_type);
+INSERT INTO public.instruments(number,year,title,summary,category,official_url,excerpt) VALUES
+('10.257',2001,'Estatuto da Cidade','Regulamenta os arts. 182 e 183 da Constituição Federal, estabelece diretrizes gerais da política urbana e dá outras providências.','Planejamento urbano','https://planalto.gov.br/ccivil_03/leis/leis_2001/l10257.htm','Art. 1º Na execução da política urbana, de que tratam os arts. 182 e 183 da Constituição Federal, será aplicado o previsto nesta Lei.\n\nParágrafo único. Para todos os efeitos, esta Lei, denominada Estatuto da Cidade, estabelece normas de ordem pública e interesse social que regulam o uso da propriedade urbana em prol do bem coletivo, da segurança e do bem-estar dos cidadãos, bem como do equilíbrio ambiental.'),
+('13.146',2015,'Lei Brasileira de Inclusão','Institui a Lei Brasileira de Inclusão da Pessoa com Deficiência (Estatuto da Pessoa com Deficiência).','Acessibilidade','https://planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm','Art. 1º É instituída a Lei Brasileira de Inclusão da Pessoa com Deficiência (Estatuto da Pessoa com Deficiência), destinada a assegurar e a promover, em condições de igualdade, o exercício dos direitos e das liberdades fundamentais por pessoa com deficiência, visando à sua inclusão social e cidadania.'),
+('12.651',2012,'Proteção da vegetação nativa','Dispõe sobre a proteção da vegetação nativa e estabelece normas gerais para sua proteção e uso sustentável.','Meio ambiente','https://planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm','Art. 1º (VETADO).\n\nConsulte o texto compilado na fonte oficial para conhecer os dispositivos e suas alterações.');

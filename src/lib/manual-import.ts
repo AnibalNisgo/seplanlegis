@@ -1,0 +1,4 @@
+import { z } from 'zod';
+const officialHosts = ['sapl.itapoa.sc.leg.br', 'itapoa.sc.gov.br', 'diariomunicipal.sc.gov.br', 'leis.alesc.sc.gov.br', 'cbm.sc.gov.br', 'ima.sc.gov.br', 'planalto.gov.br', 'gov.br', 'abntcatalogo.com.br'];
+export function isOfficialUrl(value: string) { try { const url = new URL(value); return url.protocol === 'https:' && officialHosts.some(host => url.hostname === host || url.hostname.endsWith(`.${host}`)); } catch { return false; } }
+export const manualSchema = z.array(z.object({ number: z.string().min(1), year: z.number().int().min(1800).max(2200), title: z.string().min(1), summary: z.string().min(1), category: z.string().min(1), sphere: z.string().default('Municipal'), instrument_type: z.string().default('Lei'), official_url: z.string().refine(isOfficialUrl, 'Use um link HTTPS de uma fonte oficial autorizada.'), attachments: z.array(z.object({ name: z.string(), url: z.string().refine(isOfficialUrl) })).default([]) })).min(1).max(100);

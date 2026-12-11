@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AtualizacoesRouteImport } from './routes/atualizacoes'
+import { Route as BibliotecaRouteImport } from './routes/biblioteca'
+import { Route as FavoritosRouteImport } from './routes/favoritos'
+import { Route as AreasAreaRouteImport } from './routes/areas.$area'
+import { Route as InstrumentosIdRouteImport } from './routes/instrumentos.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AtualizacoesRoute = AtualizacoesRouteImport.update({
+  id: '/atualizacoes',
+  path: '/atualizacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BibliotecaRoute = BibliotecaRouteImport.update({
+  id: '/biblioteca',
+  path: '/biblioteca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavoritosRoute = FavoritosRouteImport.update({
+  id: '/favoritos',
+  path: '/favoritos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AreasAreaRoute = AreasAreaRouteImport.update({
+  id: '/areas/$area',
+  path: '/areas/$area',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstrumentosIdRoute = InstrumentosIdRouteImport.update({
+  id: '/instrumentos/$id',
+  path: '/instrumentos/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/atualizacoes': typeof AtualizacoesRoute
+  '/biblioteca': typeof BibliotecaRoute
+  '/favoritos': typeof FavoritosRoute
+  '/areas/$area': typeof AreasAreaRoute
+  '/instrumentos/$id': typeof InstrumentosIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/atualizacoes': typeof AtualizacoesRoute
+  '/biblioteca': typeof BibliotecaRoute
+  '/favoritos': typeof FavoritosRoute
+  '/areas/$area': typeof AreasAreaRoute
+  '/instrumentos/$id': typeof InstrumentosIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/atualizacoes': typeof AtualizacoesRoute
+  '/biblioteca': typeof BibliotecaRoute
+  '/favoritos': typeof FavoritosRoute
+  '/areas/$area': typeof AreasAreaRoute
+  '/instrumentos/$id': typeof InstrumentosIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/atualizacoes'
+    | '/biblioteca'
+    | '/favoritos'
+    | '/areas/$area'
+    | '/instrumentos/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/atualizacoes'
+    | '/biblioteca'
+    | '/favoritos'
+    | '/areas/$area'
+    | '/instrumentos/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/atualizacoes'
+    | '/biblioteca'
+    | '/favoritos'
+    | '/areas/$area'
+    | '/instrumentos/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AtualizacoesRoute: typeof AtualizacoesRoute
+  BibliotecaRoute: typeof BibliotecaRoute
+  FavoritosRoute: typeof FavoritosRoute
+  AreasAreaRoute: typeof AreasAreaRoute
+  InstrumentosIdRoute: typeof InstrumentosIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/atualizacoes': {
+      id: '/atualizacoes'
+      path: '/atualizacoes'
+      fullPath: '/atualizacoes'
+      preLoaderRoute: typeof AtualizacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/biblioteca': {
+      id: '/biblioteca'
+      path: '/biblioteca'
+      fullPath: '/biblioteca'
+      preLoaderRoute: typeof BibliotecaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favoritos': {
+      id: '/favoritos'
+      path: '/favoritos'
+      fullPath: '/favoritos'
+      preLoaderRoute: typeof FavoritosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/areas/$area': {
+      id: '/areas/$area'
+      path: '/areas/$area'
+      fullPath: '/areas/$area'
+      preLoaderRoute: typeof AreasAreaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instrumentos/$id': {
+      id: '/instrumentos/$id'
+      path: '/instrumentos/$id'
+      fullPath: '/instrumentos/$id'
+      preLoaderRoute: typeof InstrumentosIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AtualizacoesRoute: AtualizacoesRoute,
+  BibliotecaRoute: BibliotecaRoute,
+  FavoritosRoute: FavoritosRoute,
+  AreasAreaRoute: AreasAreaRoute,
+  InstrumentosIdRoute: InstrumentosIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
